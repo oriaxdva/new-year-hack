@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Конец · HU::2027</title>
+<link rel="stylesheet" href="vault.css">
+</head>
+<body>
+<div class="snow-layer"></div>
+<div class="crt-frame">
+  <main style="padding:30px 24px;text-align:center">
+    <div style="font-size:64px">🎁 🎁 🎁</div>
+    <h1 style="color:var(--gold);letter-spacing:3px;margin:18px 0 8px">ПОДАРКИ ВАШИ.</h1>
+    <p class="crt-text">вот и всё. трилогия закрыта.</p>
+    <p class="counter" id="total" style="font-size:20px">ФЛАГОВ СОБРАНО: 0 / 21</p>
+    <p class="crt-text" id="fate-line"></p>
+    <p class="crt-text">санта: узнал о нас всё. слишком поздно. сдался сам — судьбу выбирал уже ты.</p>
+    <p class="dim small">эти строки появляются, только когда ты сдаёшь 8 флагов хранилища. до тех пор — тишина.</p>
+    <button class="btn-primary" id="restart" type="button" style="margin-top:20px">НАЧАТЬ ЗАНОВО</button>
+  </main>
+  <footer class="crt-footer">🎄 🎄 🎄 HU::2027 · Black Team · till next year</footer>
+</div>
+<script>
+(function(){
+  function cnt(k){ try{ return JSON.parse(localStorage.getItem(k)||'[]').length; }catch(e){ return 0; } }
+  var t=cnt('hu_flags')+cnt('santa_flags')+cnt('vault_flags');
+  document.getElementById('total').textContent='ФЛАГОВ СОБРАНО: '+t+' / 21';
+  var fate=null; try{ fate=localStorage.getItem('vault_fate'); }catch(e){}
+  var fl=document.getElementById('fate-line');
+  if(fate==='box') fl.textContent='судьба Санты: коробка. олени везут его на перевоспитание.';
+  else if(fate==='boom') fl.textContent='судьба Санты: 3.. 2.. 1.. хранилище снесено бонусом.';
+  document.getElementById('restart').addEventListener('click',function(){
+    try{ localStorage.clear(); sessionStorage.clear(); }catch(e){}
+    location.href='index.html';
+  });
+})();
+</script>
+<script src="snow.js"></script>
+<script src="audio.js"></script>
+</body>
+</html>

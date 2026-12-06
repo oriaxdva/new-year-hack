@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 Not Found</title>
+<link rel="stylesheet" href="../santa.css">
+<style>
+  .letter-wrap{max-width:640px;margin:40px auto;text-align:center}
+  .letter-head{font-size:22px;letter-spacing:3px;margin-bottom:6px}
+  .letter-from{color:var(--dim);font-size:14px;margin-bottom:24px}
+  .letter-subject{font-size:16px;margin-bottom:18px}
+  .gifts-box{border:1px dashed var(--red-dim);padding:24px 18px;margin:24px 0;background:rgba(255,111,97,.05)}
+  .cipher{font-size:20px;letter-spacing:2px;color:var(--red);text-shadow:0 0 8px var(--red-glow)}
+  .hint{color:var(--dim);font-size:13px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="crt-frame">
+  <div class="crt-title">404 Not Found</div>
+  <div class="letter-wrap">
+    <div class="letter-head">## ЗАПЕЧАТАННОЕ ПИСЬМО</div>
+    <div class="letter-from">от: неизвестно · тема: не открывать без перчаток</div>
+    <div class="letter-subject">
+      Печать снята. Текст внутри — не шифр Виженёра и не фейерверк.
+      Сдвиг на 13, ни больше ни меньше. Тот, кто умеет считать руками,
+      получит награду; тот, кто умеет писать в терминал — получит её быстрее.
+    </div>
+    <div class="gifts-box">
+      <div class="cipher">SYNT{EBG13_P00XVR_2027}</div>
+      <div class="hint">на сервере: decrypt rot13 SYNT{EBG13_P00XVR_2027}</div>
+    </div>
+    <p><a href="../santa-server.html">← вернуться на сервер</a></p>
+  </div>
+  <div class="crt-footer">🎄 🎄 🎄</div>
+</div>
+</body>
+</html>

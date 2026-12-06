@@ -63,5 +63,17 @@
   document.getElementById('admin-pass').addEventListener('keydown',function(e){ if(e.key==='Enter') tryPass(); });
 })();
 </script>
+
+<script>
+(function(){var box=document.querySelector('.snow-layer');if(!box){box=document.createElement('div');box.className='snow-layer';document.body.appendChild(box);}
+  for(var i=0;i<60;i++){var s=document.createElement('span');s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.fontSize=(9+Math.random()*14)+'px';s.style.animationDuration=(6+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.opacity=(.3+Math.random()*.5).toFixed(2);box.appendChild(s);}
+})();
+(function(){var b=document.createElement('button');b.id='fx-audio';b.textContent='AUDIO: OFF';
+  b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:90;font-family:inherit;font-size:15px;padding:8px 14px;background:rgba(10,20,12,.88);color:#e8c47a;border:1px solid rgba(232,196,122,.45);cursor:pointer;border-radius:6px;letter-spacing:1px';
+  document.body.appendChild(b);
+  var a=new Audio('audio/audio1.mp3');a.loop=true;a.volume=.55;
+  b.addEventListener('click',function(){if(a.paused){a.play().catch(function(){});b.textContent='AUDIO: ON';}else{a.pause();b.textContent='AUDIO: OFF';}});
+})();
+</script>
 </body>
 </html>

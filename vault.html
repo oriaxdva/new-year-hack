@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Хранилище · HU::2027</title>
+<link rel="stylesheet" href="vault.css">
+<!-- FLAG{V4ULT_PL4NS_LEAKED} — чертежи хранилища. не скажи Санте, он и так всё видит -->
+</head>
+<body>
+<div class="snow-layer"></div>
+<div class="boom-flash" id="boom-flash"></div>
+<div class="crt-frame">
+  <header class="crt-header">
+    <div class="header-top">
+      <div class="logo">HU::<span class="logo-accent">2027</span> · ХРАНИЛИЩЕ</div>
+      <div class="clock" id="clock">00:00:00</div>
+    </div>
+    <nav class="crt-nav">
+      <button data-nav="brief" type="button">БРИФИНГ</button>
+      <button data-nav="safe" type="button">СЕЙФ</button>
+      <button data-nav="term" type="button">ТЕРМИНАЛ</button>
+      <button data-nav="flags" type="button">ЗАДАНИЯ</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="crt-section" id="brief">
+      <h2>БРИФИНГ</h2>
+      <p class="crt-text">Уровень 3. Хранилище Санты. Сюда пускают только тех, кто вскрыл сервер: сдано 7/7.</p>
+      <p class="crt-text">Восемь флагов. Часть лежит на виду, часть — в сейфе, письмах и исходниках. Терминал понимает шифры. Когда всё соберёшь — откроется эвакуация.</p>
+      <p class="dim small">протокол аудита №44-А. читатель этого письма обязывается молчать. санта читает всё.</p>
+    </section>
+
+    <section class="crt-section" id="audit">
+      <h2>ПИСЬМО АУДИТА</h2>
+      <p class="crt-text">от: внутренний аудит · тема: итоги года — не открывать при Санте</p>
+      <pre class="cipher">MSHN{E0Y_U0A_O4YK_2027}</pre>
+      <p class="dim small">сдвиг «ни больше ни меньше» — но какой? терминал переберёт сам: decrypt caesar</p>
+    </section>
+
+    <section class="crt-section" id="cam">
+      <h2>ЗАПИСЬ 02:13</h2>
+      <div class="log">
+        <div>01:58:44 · камера 05 · коридор чист</div>
+        <div>02:07:11 · камера 06 · олени на выгуле</div>
+        <div class="anom">02:13:07 · камера 07 · движение в хранилище · метка: FLAG{CAM3RA_R0LL_0213}</div>
+        <div>02:13:09 · камера 07 · движение прекратилось. слишком быстро</div>
+      </div>
+      <p class="dim small">подсвечено аномалией. кто-то уже был тут раньше нас.</p>
+    </section>
+
+    <section class="crt-section" id="safe">
+      <h2>СЕЙФ</h2>
+      <p class="crt-text">комбинация из четырёх цифр. подсказка выцарапана на дверце: «то, что помнят все».</p>
+      <div class="row">
+        <input id="safe-inp" maxlength="4" placeholder="••••" autocomplete="off">
+        <button id="safe-btn" class="btn-primary" type="button">ОТКРЫТЬ</button>
+      </div>
+      <p class="err" id="safe-err"></p>
+      <div id="safe-open" class="hidden">
+        <p class="ok">✔ механизмы провернулись. внутри — конверт: FLAG{C0MB0_LOCK_4444}</p>
+        <p class="crt-text">и бумага: «БАЗЫ РАЗГРУЖАЮТСЯ ТОЛЬКО ПОСЛЕ ОТКРЫТИЯ СЕЙФА. ТЫ ЗНАЕШЬ, ЧТО ДЕЛАТЬ».</p>
+      </div>
+    </section>
+
+    <section class="crt-section" id="term">
+      <h2>ТЕРМИНАЛ</h2>
+      <div class="term-out" id="term-out"></div>
+      <div class="row"><span class="dim">santa@vault:~$</span>
+        <input id="term-in" autocomplete="off" placeholder="help">
+      </div>
+    </section>
+
+    <section class="crt-section" id="flags">
+      <h2>ЗАДАНИЯ</h2>
+      <p class="counter" id="flag-counter">СДАНО ФЛАГОВ: 0 / 8</p>
+      <ul class="flag-list">
+        <li id="fl_FLAG_M4NF3ST_TRUCK_2027">опись · груз, которого нет</li>
+        <li id="fl_FLAG_AUD1T_N3V3R_L13S">письмо аудита</li>
+        <li id="fl_FLAG_CAM3RA_R0LL_0213">запись 02:13</li>
+        <li id="fl_FLAG_V4ULT_PL4NS_LEAKED">чертежи в исходниках</li>
+        <li id="fl_FLAG_C0MB0_LOCK_4444">сейф</li>
+        <li id="fl_FLAG_X0R_N0T_H4RD_2027">терминал · caesar</li>
+        <li id="fl_FLAG_B64_J0URNEY_2027">терминал · base64</li>
+        <li id="fl_FLAG_R0LE_UPGR4DED">терминал · роль</li>
+      </ul>
+    </section>
+
+    <section class="crt-section hidden" id="evac-sec">
+      <h2>ЭВАКУАЦИЯ</h2>
+      <p class="crt-text">8/8. Хранилище пустое. Базы забрать — и решать, что делать с тем, кто сидит наверху.</p>
+    </section>
+
+    <section class="crt-section hidden" id="extract-sec">
+      <h2>ВЫЕМКА БАЗ</h2>
+      <div class="base"><div class="base-bar" id="base-bar-0"></div><div class="base-lab dim" id="base-lab-0">LEDGER · реестр подарков · 0%</div></div>
+      <div class="base"><div class="base-bar" id="base-bar-1"></div><div class="base-lab dim" id="base-lab-1">COOKIE · зимняя бухгалтерия · 0%</div></div>
+      <div class="base"><div class="base-bar" id="base-bar-2"></div><div class="base-lab dim" id="base-lab-2">SLED · маршрут оленей · 0%</div></div>
+      <div class="base"><div class="base-bar" id="base-bar-3"></div><div class="base-lab dim" id="base-lab-3">STAR · звезда на макушке · 0%</div></div>
+      <button id="extract-btn" class="btn-primary" type="button">СТАВИМ ЗАРЯД · УХОДИМ</button>
+    </section>
+
+    <section class="crt-section hidden" id="surrender-sec">
+      <h2>САНТА СДАЛСЯ</h2>
+      <div class="santa">
+        <div class="santa-hat">🎅</div>
+        <p class="crt-text">— Стойте! Я сдаюсь! Только решите уже, что со мной делать.</p>
+      </div>
+    </section>
+
+    <section class="crt-section hidden" id="choice-sec">
+      <h2>СУДЬБА САНТЫ</h2>
+      <div class="choice-row">
+        <button id="pick-box" class="btn-primary big" type="button">1 · ПАКУЕМ В КОРОБКУ</button>
+        <button id="pick-boom" class="btn-primary big" type="button">2 · ВЗОРВАТЬ ВСЁ</button>
+      </div>
+    </section>
+
+    <div class="countdown hidden" id="countdown">3</div>
+    <div class="boom-fx hidden" id="boom-fx"></div>
+
+    <section class="crt-section hidden" id="result-box"></section>
+
+    <section class="crt-section hidden" id="exit-sec">
+      <button id="exit-btn" class="btn-primary" type="button">ФИНАЛЬНЫЕ ТИТРЫ →</button>
+    </section>
+  </main>
+
+  <footer class="crt-footer">🎄 🎄 🎄 хранилище · уровень 3 · эвакуация один раз в год</footer>
+</div>
+<script src="snow.js"></script>
+<script src="audio.js"></script>
+<script src="vault.js"></script>
+</body>
+</html>
