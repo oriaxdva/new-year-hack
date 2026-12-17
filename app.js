@@ -381,15 +381,3 @@ console.log('%c🎄 HU::2027 · Black Team · с наступающим!','color
   btn.addEventListener('click',function(){ location.href='santa-server.html'; });
   fin.appendChild(btn);
 })();
-
-/* ── фоновый трек уровня 1 · играет вместе с нативным AUDIO-тумблером ── */
-(function(){
-  var btn=document.getElementById('audio-toggle'); if(!btn) return;
-  var a=new Audio('audio/audio1.mp3'); a.loop=true; a.volume=.55;
-  function sync(){
-    var on=/ON/i.test(btn.textContent);
-    if(on){ a.play().catch(function(){}); } else { a.pause(); }
-  }
-  btn.addEventListener('click',function(){ setTimeout(sync,0); });
-  sync();
-})();
